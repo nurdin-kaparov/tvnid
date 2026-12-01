@@ -1,0 +1,314 @@
+# TVNID Full Product and API Reference
+
+> A single-fetch, machine-readable guide to the public TVNID product, hosted HTTP API, request and response formats, storage guidance, limits, and error handling.
+
+Base website: https://tvnid.dev/
+API base: https://tvnid.dev/api/v1
+API version: v1
+Format version: 1
+Content type: UTF-8 plain text with Markdown headings and examples
+
+## 1. Product overview
+
+TVNID provides one identifier in two representations:
+
+- Numeric ID: an 8-byte integer used for database storage, indexing, searching, and record retrieval. Over HTTP JSON, it is serialized as a decimal string so clients can preserve its exact value.
+- Visual ID: a 12-character alphanumeric identifier used as a readable reference in interfaces, URLs, logs, documents, filenames, labels, and workflows.
+
+The API returns `numeric_id` and `visual_id` together when it returns an identifier pair. These fields identify the same value. Applications can store both fields on the application record that uses the identifier; a separate table is not required solely to relate the two representations.
+
+The API field name `visual_id` is retained for compatibility. Use the term Visual ID in user-facing labels and explanations.
+
+Visual IDs use the lowercase alphabet:
+
+`123456789abcdefghjkmnpqrstuvwxyz`
+
+Uppercase letters, zero, and the lowercase letters `i`, `l`, and `o` are not part of this alphabet.
+
+### Generated IDs and conversion results
+
+Every Visual ID newly returned by `POST /api/v1/generate` starts with a lowercase alphabetic character and contains at least one digit. This guarantee applies to generated output only. Supported Format v1 conversion remains compatible with existing identifiers and may return a Visual ID that does not meet the generation-only character constraints. Accept conversion results according to the conversion response and supported input format; do not infer issuance from the appearance of an ID.
+
+The documented API provides operations for generation, conversion, validation, and timestamp inspection. Use the hosted API for these operations.
+
+## 2. Product capabilities
+
+The public specification organizes TVNID's capabilities into six categories:
+
+### 01. Database Efficiency
+
+An 8-byte Numeric ID can be stored in an exact integer column such as `BIGINT`. Numeric values support ordinary database indexing, comparison, ordering, range queries, primary-key use, foreign-key use, and joins. Actual storage and query behavior depends on the database, schema, indexes, and query plan.
+
+### 02. Timestamp
+
+The inspection API can return timestamp information for a supported identifier. Use the returned timestamp fields when an application needs the service-provided time information. Record a separate application event or audit timestamp when the exact time of a business action is required.
+
+### 03. Exact Conversion
+
+The API can return a Visual ID for a supplied Numeric ID, or a Numeric ID for a supplied Visual ID. Supported conversions are reversible. Request conversion from the hosted API rather than deriving one form in application code.
+
+### 04. Human Readability
+
+The fixed-length lowercase Visual ID uses an ambiguity-reduced alphabet. It can be read aloud in six pairs of two characters. A platform may display it in 4-4-4 groups with hyphens as visual separators; hyphens are not part of the 12-character ID.
+
+Visual IDs begin with a lowercase alphabetic character when newly generated. Their lowercase-letter-and-digit structure also supports use in many programming-language, database, and web identifier contexts where the relevant naming conventions permit it.
+
+### 05. Non-Sequential Appearance
+
+Treat a Visual ID as a complete reference, not as a sequence number. Use Numeric IDs for numeric sorting and use timestamp fields returned by the API when timestamp information is needed. Do not infer ordering or time from how a Visual ID looks.
+
+### 06. Applications
+
+The two representations can be used across database records, APIs, commerce and logistics references, files, URLs, labels, QR-code URLs, and agent workflows. These are potential application patterns, not claims of existing customer adoption or additional API functionality.
+
+For numeric-only linear barcode formats, use the paired Numeric ID. Visual IDs are lowercase, so QR-code encoding mode must support lowercase text; QR alphanumeric mode does not.
+
+## 3. Public service access
+
+The public API currently requires no authentication, API key, or account registration. API keys are not issued or enforced. Do not send credentials or an `Authorization` header.
+
+Send POST request bodies as JSON with:
+
+`Content-Type: application/json`
+
+All endpoint paths below are relative to `https://tvnid.dev`. The identifier operations use the `https://tvnid.dev/api/v1` base.
+
+## 4. Supported endpoints
+
+### Generate identifier pairs
+
+`POST /api/v1/generate`
+
+Request:
+
+```json
+{"count": 1}
+```
+
+`count` must be an integer from 1 through 1000.
+
+Successful response:
+
+```json
+{
+  "ids": [
+    {
+      "numeric_id": "<decimal string>",
+      "visual_id": "<12-character generated Visual ID>"
+    }
+  ],
+  "count": 1,
+  "api_version": "v1",
+  "format_version": 1
+}
+```
+
+The response contains one matched object in `ids` for each requested identifier. Each generated `visual_id` starts with a lowercase alphabetic character and contains at least one digit. Response values vary by request.
+
+### Convert Numeric ID to Visual ID
+
+`POST /api/v1/convert/to-visual`
+
+Request:
+
+```json
+{"numeric_id": "28693394859722295"}
+```
+
+### Convert Visual ID to Numeric ID
+
+`POST /api/v1/convert/to-numeric`
+
+Request:
+
+```json
+{"visual_id": "e8bb8nv6fgsu"}
+```
+
+Each successful conversion returns one pair:
+
+```json
+{"numeric_id": "28693394859722295", "visual_id": "e8bb8nv6fgsu"}
+```
+
+This verified pair illustrates the conversion response. It is not evidence that the identifier was issued to an application record. The generation-only character guarantee does not change conversion results.
+
+### Validate an identifier's format
+
+`POST /api/v1/validate`
+
+Request:
+
+```json
+{"value": "e8bb8nv6fgsu"}
+```
+
+Successful response:
+
+```json
+{"valid": true, "message": "Valid format does not prove issuance.", "format_version": 1}
+```
+
+Validation checks format and supported range. It does not prove that an identifier was generated or assigned to a record.
+
+### Inspect one identifier
+
+`POST /api/v1/inspect`
+
+Request:
+
+```json
+{"value": "28693394859722295"}
+```
+
+`value` accepts a Numeric ID or Visual ID. A successful response includes both representations and public timestamp fields:
+
+```json
+{
+  "numeric_id": "<decimal string>",
+  "visual_id": "<12-character Visual ID>",
+  "timestamp_ns": "<decimal string>",
+  "datetime_utc": "<ISO 8601 UTC datetime>",
+  "format_version": 1,
+  "valid": true
+}
+```
+
+Timestamp fields describe information returned by the service. They do not establish the exact time of a separate business event.
+
+### Inspect a batch of Numeric IDs
+
+`POST /api/v1/inspect/batch`
+
+Request:
+
+```json
+{"numeric_ids": ["28693394859722295"]}
+```
+
+The array must contain between 1 and 1000 decimal Numeric ID strings. A successful response has an `items` array of inspection results in the same order as the submitted Numeric IDs:
+
+```json
+{
+  "items": [
+    {
+      "numeric_id": "<decimal string>",
+      "visual_id": "<12-character Visual ID>",
+      "timestamp_ns": "<decimal string>",
+      "datetime_utc": "<ISO 8601 UTC datetime>",
+      "format_version": 1,
+      "valid": true
+    }
+  ]
+}
+```
+
+### Read the machine-readable service description
+
+`GET /api/v1/spec`
+
+Returns the public service description, including identifier formats, generation policy, authentication status, rate limit, and links to documentation.
+
+### Check API health
+
+`GET /api/healthz`
+
+Successful response:
+
+```json
+{"status": "ok"}
+```
+
+## 5. Storage and precision
+
+- Preserve `numeric_id` as its decimal JSON string until the application can bind or parse it exactly.
+- In JavaScript, do not convert a Numeric ID to `Number`. Keep the string, or use `BigInt` for exact integer operations. Convert back to a decimal string when serializing JSON.
+- In a relational database, use an exact integer type such as `BIGINT` when supported, or store the full decimal string without rounding.
+- Store `visual_id` as text with room for 12 characters. Keep the wire-field name `visual_id` in API requests and responses.
+- When both representations are useful, store the returned pair on the same application record. A separate mapping table is not needed just to relate the two forms.
+- A Visual ID is a reference, not an authentication credential. Apply the application's own access-control rules when a reference is used to look up an application record.
+
+Example schema:
+
+```sql
+CREATE TABLE work_items (
+  numeric_id BIGINT PRIMARY KEY,
+  visual_id VARCHAR(12) NOT NULL,
+  status TEXT NOT NULL
+);
+```
+
+## 6. Limits, errors, and retries
+
+POST operations are limited to 60 requests per minute per client address, with a shared ceiling of 600 per minute per server process. A rate-limited response includes a `Retry-After` header. Respect that delay before retrying.
+
+Error responses use an HTTP status code and a JSON object with an `error` message.
+
+- `400 Bad Request`: correct the input or request fields; do not resend the unchanged request.
+- `413 Content Too Large`: reduce the JSON request body.
+- `429 Too Many Requests`: wait at least the number of seconds in `Retry-After` before retrying.
+- `503 Service Unavailable`: the operation did not return a successful response. Use bounded retries for conversion and validation.
+
+Generation has no idempotency guarantee. If a generation request times out, returns `503`, or its response is lost, treat its outcome as unknown. Do not automatically submit a replacement generation request: a retry may return different identifiers. A `429` rejection occurs before the operation is accepted; wait for `Retry-After` before making a new request.
+
+## 7. Integration examples
+
+### cURL
+
+```sh
+API_BASE="https://tvnid.dev/api/v1"
+
+curl -sS -X POST "$API_BASE/generate" \
+  -H "Content-Type: application/json" \
+  -d '{"count": 1}'
+
+curl -sS -X POST "$API_BASE/convert/to-visual" \
+  -H "Content-Type: application/json" \
+  -d '{"numeric_id": "28693394859722295"}'
+```
+
+Do not add credentials or an `Authorization` header.
+
+### Python with requests
+
+```python
+import requests
+
+API_BASE = "https://tvnid.dev/api/v1"
+
+response = requests.post(
+    f"{API_BASE}/generate",
+    json={"count": 1},
+    timeout=10,
+)
+response.raise_for_status()
+pair = response.json()["ids"][0]
+
+numeric_id = pair["numeric_id"]  # retain the exact decimal string
+visual_id = pair["visual_id"]
+```
+
+Correct invalid requests instead of retrying them unchanged. Respect `Retry-After` for rate limits. Do not automatically retry a generation request after a timeout or `503`.
+
+## 8. Discovery and public references
+
+- API documentation: https://tvnid.dev/docs/
+- Detailed product specifications: https://tvnid.dev/docs/specifications/
+- AI agent integration guide: https://tvnid.dev/agent-integration/
+- Concise AI guide: https://tvnid.dev/llms.txt
+- This full-text AI guide: https://tvnid.dev/llms-full.txt
+- OpenAPI contract: https://tvnid.dev/openapi.json
+- Machine-readable service description: https://tvnid.dev/spec.json
+- Interactive API reference: https://tvnid.dev/api/reference
+- API health: https://tvnid.dev/api/healthz
+- Official brand guidance: https://tvnid.dev/brands/USAGE.md
+- Primary logo for light backgrounds: https://tvnid.dev/brands/logo-lockup.svg
+- White logo for dark backgrounds: https://tvnid.dev/brands/logo-lockup-white.svg
+- Square app icon: https://tvnid.dev/brands/solid-id-icons/icon-512.png
+- Circular app icon: https://tvnid.dev/brands/circular-id-icons/circle-512.png
+
+## 9. Agent use
+
+Reading this file does not execute code or call the API. An agent should use an authorized HTTP tool, choose a documented operation only when the user's task requires it, send the documented JSON request, and verify the HTTP status and response fields before reporting success.
+
+This guide documents public product behavior and the HTTP contract. Use the hosted service for identifier operations; this document does not provide private implementation details.
