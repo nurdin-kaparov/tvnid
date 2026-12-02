@@ -371,6 +371,10 @@
       }
     }
   },
+  "externalDocs": {
+    "description": "Public API change history",
+    "url": "https://tvnid.dev/api/changelog"
+  },
   "components": {
     "schemas": {
       "HealthStatus": {
@@ -635,6 +639,10 @@
           },
           "agents_url": {
             "type": "string"
+          },
+          "changelog_url": {
+            "type": "string",
+            "format": "uri"
           },
           "openapi_url": {
             "type": "string"
