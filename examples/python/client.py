@@ -1,4 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
 """Small HTTP client example for the hosted TVNID API."""
+
+# SPDX-FileCopyrightText: 2026 Nurdin Kaparov
+# SPDX-License-Identifier: Apache-2.0
 
 import json
 from typing import Any

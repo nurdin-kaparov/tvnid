@@ -292,6 +292,7 @@ Correct invalid requests instead of retrying them unchanged. Respect `Retry-Afte
 
 ## 8. Discovery and public references
 
+- Public API change history: https://tvnid.dev/api/changelog
 - API documentation: https://tvnid.dev/docs/
 - Detailed product specifications: https://tvnid.dev/docs/specifications/
 - AI agent integration guide: https://tvnid.dev/agent-integration/

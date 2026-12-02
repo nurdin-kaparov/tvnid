@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Nurdin Kaparov
+# SPDX-License-Identifier: Apache-2.0
+
 from client import TVNIDClient
 
 

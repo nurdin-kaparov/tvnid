@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Nurdin Kaparov
+// SPDX-License-Identifier: Apache-2.0
+
 export const API_BASE = "https://tvnid.dev/api/v1";
 
 export type IdPair = {

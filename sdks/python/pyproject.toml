@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tvnid-client"
+version = "0.1.0"
+description = "API-only client for the hosted TVNID service"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Nurdin Kaparov"}]
+readme = "README.md"
+
+[project.urls]
+Homepage = "https://tvnid.dev/"
+Repository = "https://github.com/nurdin-kaparov/tvnid"
+
+[tool.setuptools]
+packages = ["tvnid_client"]
+include-package-data = false

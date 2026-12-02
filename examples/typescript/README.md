@@ -9,3 +9,5 @@ npm run typecheck
 ```
 
 `numeric_id` is typed as a string. Do not convert it to JavaScript `Number`.
+
+These client examples are licensed under the Apache License, Version 2.0. See [LICENSE](../../LICENSE). This license applies to these examples only.

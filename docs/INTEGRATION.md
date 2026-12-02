@@ -1,5 +1,14 @@
 # TVNID API Integration Guide
 
+## SDK-based and direct HTTP integration
+
+Use direct HTTP requests from any language, or install the official
+[Python SDK](../sdks/python/README.md) or
+[JavaScript/TypeScript SDK](../sdks/javascript/README.md) from this repository.
+The packages are not yet published to PyPI or npm. SDKs only serialize requests,
+send them to the hosted API, parse responses, and report errors. They contain no
+private engine, local fallback, or offline identifier operations.
+
 ## 1. Service access
 
 The hosted API base is `https://tvnid.dev/api/v1`. Public requests currently require no account, API key, or `Authorization` header. Send JSON request bodies with `Content-Type: application/json`.

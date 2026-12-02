@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Nurdin Kaparov
+// SPDX-License-Identifier: Apache-2.0
+
 import { TVNIDClient } from "./client.js";
 
 const client = new TVNIDClient();
