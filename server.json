@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nurdin-kaparov/tvnid",
+  "title": "TVNID",
+  "description": "Remote tools for generating, converting, validating, and inspecting TVNID identifiers.",
+  "version": "1.0.0",
+  "websiteUrl": "https://tvnid.dev/agent-integration/",
+  "repository": {
+    "url": "https://github.com/nurdin-kaparov/tvnid",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tvnid.dev/mcp"
+    }
+  ]
+}
