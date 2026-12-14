@@ -53,9 +53,11 @@ The fixed-length lowercase Visual ID uses an ambiguity-reduced alphabet. It can 
 
 Visual IDs begin with a lowercase alphabetic character when newly generated. Their lowercase-letter-and-digit structure also supports use in many programming-language, database, and web identifier contexts where the relevant naming conventions permit it.
 
-### 05. Non-Sequential Appearance
+### 05. Identifier Distinctness and Uniqueness
 
 Treat a Visual ID as a complete reference, not as a sequence number. Use Numeric IDs for numeric sorting and use timestamp fields returned by the API when timestamp information is needed. Do not infer ordering or time from how a Visual ID looks.
+
+Numeric IDs issued through the hosted TVNID API are unique and strictly increasing across clients and generation requests, including concurrent requests. Each Numeric ID is returned with its corresponding Visual ID as one identifier pair. This guarantee applies to IDs issued through the shared hosted API.
 
 ### 06. Applications
 
@@ -296,6 +298,7 @@ Correct invalid requests instead of retrying them unchanged. Respect `Retry-Afte
 - API documentation: https://tvnid.dev/docs/
 - Detailed product specifications: https://tvnid.dev/docs/specifications/
 - AI agent integration guide: https://tvnid.dev/agent-integration/
+- Remote MCP server (Streamable HTTP): https://tvnid.dev/mcp
 - Concise AI guide: https://tvnid.dev/llms.txt
 - This full-text AI guide: https://tvnid.dev/llms-full.txt
 - OpenAPI contract: https://tvnid.dev/openapi.json
@@ -311,5 +314,14 @@ Correct invalid requests instead of retrying them unchanged. Respect `Retry-Afte
 ## 9. Agent use
 
 Reading this file does not execute code or call the API. An agent should use an authorized HTTP tool, choose a documented operation only when the user's task requires it, send the documented JSON request, and verify the HTTP status and response fields before reporting success.
+
+When a native MCP client is available, connect to `https://tvnid.dev/mcp` using
+Streamable HTTP. The server exposes tools for generation, conversion,
+validation, and inspection. Successful tool results return the same JSON
+response shape as the corresponding API operation in structured content and
+JSON text; errors use `isError: true` and include an error object in the text.
+Generation results must not be retried automatically when the outcome is
+unknown. See the [MCP integration guide](https://tvnid.dev/agent-integration/)
+for tool names and setup guidance.
 
 This guide documents public product behavior and the HTTP contract. Use the hosted service for identifier operations; this document does not provide private implementation details.
