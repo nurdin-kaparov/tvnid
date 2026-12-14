@@ -43,6 +43,8 @@ console.log(pair.numeric_id, pair.visual_id);
 - [Technical specifications](https://tvnid.dev/docs/specifications)
 - [API documentation](https://tvnid.dev/docs)
 - [AI Agent Integration](https://tvnid.dev/agent-integration)
+- [MCP remote server manifest](server.json)
+- [MCP integration guide](docs/MCP.md)
 - [Playground](https://tvnid.dev/playground)
 - [Concise AI guide](https://tvnid.dev/llms.txt)
 - [Interactive API reference](https://tvnid.dev/api/reference)
@@ -83,6 +85,8 @@ The response includes a `numeric_id` decimal string and a `visual_id` string in 
 - [Go](examples/go/README.md)
 
 Each example sends ordinary HTTP requests to `https://tvnid.dev/api/v1`. They do not implement or infer identifier-generation logic.
+Each language example is a standalone folder with its own `LICENSE`, so a
+folder-level download includes the Apache-2.0 terms.
 
 ## Documentation and contract
 
@@ -92,6 +96,7 @@ Each example sends ordinary HTTP requests to `https://tvnid.dev/api/v1`. They do
 - [Live OpenAPI contract](https://tvnid.dev/openapi.json)
 - [AI agent integration guide](https://tvnid.dev/agent-integration/)
 - [Machine-readable service description](https://tvnid.dev/spec.json)
+- [Remote MCP endpoint](https://tvnid.dev/mcp) — Streamable HTTP; use an MCP client, not a browser GET.
 
 The snapshot check runs weekly and can also be started manually in GitHub Actions.
 It only reads this snapshot and the live public contract; it never updates or
