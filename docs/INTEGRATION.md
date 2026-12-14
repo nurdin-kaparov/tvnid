@@ -9,6 +9,18 @@ The packages are not yet published to PyPI or npm. SDKs only serialize requests,
 send them to the hosted API, parse responses, and report errors. They contain no
 private engine, local fallback, or offline identifier operations.
 
+## Remote MCP integration
+
+For agent runtimes with native MCP support, connect to the Streamable HTTP
+endpoint at `https://tvnid.dev/mcp`. The tools call the same hosted service as
+the REST API. The server does not require an account, API key, or Authorization
+header. Registry publisher authentication is separate and is only used by the
+maintainer when publishing the directory listing.
+
+See [MCP integration details](MCP.md) for tool names, response handling, limits,
+and retry guidance. Clients without MCP support can use the REST API or one of
+the API-only SDKs below.
+
 ## 1. Service access
 
 The hosted API base is `https://tvnid.dev/api/v1`. Public requests currently require no account, API key, or `Authorization` header. Send JSON request bodies with `Content-Type: application/json`.
