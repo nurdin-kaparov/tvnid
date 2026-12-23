@@ -104,8 +104,8 @@ class TVNIDClient:
         return result
 
     def generate(self, count: int = 1) -> dict:
-        if type(count) is not int or not 1 <= count <= 1000:
-            raise ValueError("count must be an integer from 1 through 1000")
+        if type(count) is not int or not 1 <= count <= 10:
+            raise ValueError("count must be an integer from 1 through 10")
         result = self._request("/api/v1/generate", {"count": count})
         ids = result.get("ids")
         if (not isinstance(ids, list) or len(ids) != count

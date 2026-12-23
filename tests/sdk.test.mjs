@@ -65,7 +65,7 @@ test("bad JSON, wrong shapes, precision loss, and invalid input fail explicitly"
       globalThis.fetch = async () => new Response(raw);
       await assert.rejects(new TVNIDClient().generate(), TVNIDResponseError);
     }
-    for (const count of [0, 1001, 1.5, true]) {
+    for (const count of [0, 11, 1.5, true]) {
       await assert.rejects(new TVNIDClient().generate(count), TypeError);
     }
   } finally { globalThis.fetch = original; }

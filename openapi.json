@@ -3,7 +3,7 @@
   "info": {
     "title": "TVNID API",
     "version": "1.2.0",
-    "description": "TVNID hosted identifier service. Numeric ID: an 8-byte integer, serialized as a decimal JSON string. Visual ID: a 12-character alphanumeric identifier, returned in the compatibility field visual_id. Every newly generated visual_id starts with a lowercase letter and contains at least one digit; conversion remains exact for supported Format v1 IDs. API v1 and Format v1 remain unchanged. The current API is unauthenticated; API keys are not issued or enforced. POST operations allow 60 requests per minute per client address and a shared ceiling of 600 per minute, per server process; maximum 1000 IDs per request. Identifiers are not credentials. Read /docs for requests, errors and retry guidance."
+    "description": "TVNID hosted identifier service. Numeric ID: an 8-byte integer, serialized as a decimal JSON string. Visual ID: a 12-character alphanumeric identifier, returned in the compatibility field visual_id. Every newly generated visual_id starts with a lowercase letter and contains at least one digit; conversion remains exact for supported Format v1 IDs. The API major version and Format v1 identifier format are unchanged. The current API is unauthenticated; API keys are not issued or enforced. POST operations allow 60 requests per minute per client address and a shared ceiling of 600 per minute, per server process. Generation accepts at most 10 IDs per request; batch inspection accepts up to 1,000 Numeric IDs. Identifiers are not credentials. Read /docs for requests, errors and retry guidance."
   },
   "servers": [
     {
@@ -398,7 +398,7 @@
           "count": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 1000,
+            "maximum": 10,
             "default": 1
           }
         }

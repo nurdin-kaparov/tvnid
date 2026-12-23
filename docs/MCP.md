@@ -19,7 +19,7 @@ update the directory listing; it is not needed by clients connecting to TVNID.
 
 | Tool | Purpose | Input |
 | --- | --- | --- |
-| `generate_tvnids` | Generate paired Numeric and Visual IDs | `count`, integer from 1 to 1,000 |
+| `generate_tvnids` | Generate paired Numeric and Visual IDs | `count`, integer from 1 to 10 |
 | `convert_numeric_to_visual` | Convert a Numeric ID to a Visual ID | `numeric_id`, exact decimal string |
 | `convert_visual_to_numeric` | Convert a Visual ID to a Numeric ID | `visual_id` |
 | `validate_tvnid` | Check format and supported range; not issuance | `value` |

@@ -83,7 +83,7 @@ class ClientTest(unittest.TestCase):
         with self.assertRaises(TVNIDResponseError):
             self.client.generate()
     def test_invalid_inputs_do_not_call_api(self):
-        for value in (0, 1001, 1.5, True):
+        for value in (0, 11, 1.5, True):
             with self.assertRaises(ValueError):
                 self.client.generate(value)
         with self.assertRaises(ValueError):

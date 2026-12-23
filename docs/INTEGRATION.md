@@ -29,7 +29,7 @@ The API field name is `visual_id`; use “Visual ID” in user-facing labels.
 
 ## 2. Generate identifier pairs
 
-Send `POST /generate` with an integer `count` from 1 through 1000:
+Send `POST /generate` with an integer `count` from 1 through 10:
 
 ```json
 {"count": 2}

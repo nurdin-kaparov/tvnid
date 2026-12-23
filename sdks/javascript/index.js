@@ -73,8 +73,8 @@ export class TVNIDClient {
   }
 
   async generate(count = 1) {
-    if (!Number.isInteger(count) || count < 1 || count > 1000)
-      throw new TypeError("count must be an integer from 1 through 1000");
+    if (!Number.isInteger(count) || count < 1 || count > 10)
+      throw new TypeError("count must be an integer from 1 through 10");
     return checked(await this.request("/api/v1/generate", {count}),
       value => Array.isArray(value.ids) && value.ids.length === count &&
         value.count === count && typeof value.api_version === "string" &&
